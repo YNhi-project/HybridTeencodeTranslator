@@ -1,0 +1,12 @@
+# Visual Studio & .NET build files
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.cache
+
+# Local AI Models (vuot qua gioi han 100MB cua GitHub)
+MLModels/*.gguf
+*.gguf
+*.bin

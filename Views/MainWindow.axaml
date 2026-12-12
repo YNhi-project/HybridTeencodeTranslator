@@ -1,0 +1,54 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:TeencodeTranslator.ViewModels"
+        x:Class="TeencodeTranslator.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Hybrid Teencode Translator"
+        Width="800" Height="520"
+        MinWidth="600" MinHeight="450"
+        Background="#1e1e1e"
+        Foreground="#E0E0E0"
+        WindowStartupLocation="CenterScreen">
+
+	<Design.DataContext>
+		<vm:MainWindowViewModel/>
+	</Design.DataContext>
+
+	<Grid RowDefinitions="Auto, Auto, Auto, *" Margin="25">
+		<!-- Tiêu đề Header -->
+		<TextBlock Grid.Row="0" Text="HYBRID TEENCODE TRANSLATOR"
+                   FontSize="22" FontWeight="Bold" HorizontalAlignment="Center"
+                   Margin="0,0,0,20" Foreground="#4da6ff" LetterSpacing="2"/>
+
+		<!-- Khu vực Input -->
+		<StackPanel Grid.Row="1" Spacing="8">
+			<TextBlock Text="Nhập câu tiếng Việt / Teencode / Từ lóng:" FontWeight="SemiBold" FontSize="15"/>
+			<TextBox Text="{Binding InputText}"
+                     Watermark="Nhập câu chứa từ lóng hoặc teencode..."
+                     Height="110" AcceptsReturn="True" TextWrapping="Wrap"
+                     FontSize="16" Background="#252526" Foreground="White" BorderBrush="#3f3f46"/>
+		</StackPanel>
+
+		<!-- Nút xử lý & Trạng thái Loading -->
+		<StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="15" Margin="0,18">
+			<!-- Hiển thị chữ Loading và thanh chạy khi đang chờ AI -->
+			<TextBlock Text="Qwen AI đang phân tích ngữ cảnh..." IsVisible="{Binding IsBusy}"
+                       VerticalAlignment="Center" Foreground="#f6c23e" FontWeight="SemiBold"/>
+			<ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}"
+                         Width="120" Height="4" Foreground="#f6c23e" VerticalAlignment="Center"/>
+
+			<!-- Nút bấm gọi Command -->
+			<Button Content="CHUẨN HÓA CÂU" Command="{Binding TranslateCommand}"
+                    Padding="25,12" Background="#007ACC" Foreground="White"
+                    FontSize="14" FontWeight="Bold" CornerRadius="4" Cursor="Hand"/>
+		</StackPanel>
+
+		<!-- Khu vực Output Duy nhất (Tiếng Việt chuẩn hóa) -->
+		<StackPanel Grid.Row="3" Spacing="8">
+			<TextBlock Text="Kết quả sau khi chuẩn hóa:" FontWeight="SemiBold" FontSize="15"/>
+			<TextBox Text="{Binding OutputText}" IsReadOnly="True" Height="110"
+                     TextWrapping="Wrap" FontSize="18" FontWeight="Medium"
+                     Background="#252526" Foreground="#4caf50" BorderBrush="#3f3f46"/>
+		</StackPanel>
+	</Grid>
+</Window> 
